@@ -1,0 +1,166 @@
+@import "tailwindcss";
+
+/* ───────────── Design tokens (from Figma: The Brahmans' Journal) ───────────── */
+@theme {
+  /* Brand */
+  --color-maroon: #7b2626;
+  --color-maroon-hover: #651c1c;
+  --color-maroon-pressed: #3f0a0a;
+  --color-gold: #ffd037;
+
+  /* Neutrals */
+  --color-ink: #151515;
+  --color-ink-soft: #2b2b2b;
+  --color-graphite: #2d2d2d;
+  --color-body: #3c3c3c;
+  --color-muted: #767676;
+  --color-date: #787575;
+  --color-subtle: #6d6d6d;
+  --color-icon: #1c1c1e;
+  --color-dot: #949494;
+  --color-rule: #e3e3e3;
+  --color-placeholder: #d9d9d9;
+  --color-disabled: #cdcdcd;
+  --color-disabled-ink: #5f5f5f;
+  --color-pressed-ink: #d6d6d6;
+  --color-panel: #f6f6f6;
+  --color-field: #efefef;
+
+  /* X (Twitter) embed */
+  --color-x-blue: #1d9bf0;
+  --color-x-ink: #454545;
+  --color-x-muted: #5c5c5c;
+  --color-x-label: #2b2b2b;
+
+  /* Type */
+  --font-serif: var(--font-besley), "Besley", Georgia, serif;
+  --font-script: var(--font-birthstone), "Birthstone", cursive;
+  --font-x: "Helvetica Neue", Helvetica, Arial, sans-serif;
+
+  --text-micro: 10px;
+  --text-meta: 12px;
+  --text-card: 13px;
+  --text-nav: 14px;
+  --text-body: 16px;
+  --text-lead: 18px;
+  --text-section: 20px;
+  --text-headline: 24px;
+  --text-widget: 25px;
+  --text-display: 32px;
+  --text-article: 36px;
+  --text-masthead-sm: 44px;
+  --text-masthead: 69px;
+  --text-year-sm: 56px;
+  --text-year: 90px;
+
+  --radius-search: 11px;
+  --radius-x: 10px;
+
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --animate-fade-up: fade-up 0.8s var(--ease-editorial) both;
+  --animate-fade-in: fade-in 0.6s var(--ease-editorial) both;
+  --animate-page-in: page-in 0.55s var(--ease-editorial) both;
+
+  @keyframes fade-up {
+    from { opacity: 0; transform: translateY(14px); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes page-in {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: none; }
+  }
+}
+
+/* ───────────── Base ───────────── */
+@layer base {
+  html {
+    line-height: normal;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  body {
+    @apply bg-white font-serif text-ink;
+  }
+  /* Figma trims text boxes to cap height; mirror it so spacing matches the design */
+  :where(p, h1, h2, h3, h4, h5, h6, figcaption, time, dt, dd, label, blockquote) {
+    text-box: trim-both cap alphabetic;
+  }
+  ::selection {
+    @apply bg-maroon text-white;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-maroon;
+  }
+}
+
+/* ───────────── Utilities ───────────── */
+
+/* Inline elements (spans, links) trimmed to cap height like Figma text boxes */
+@utility trim-cap {
+  text-box: trim-both cap alphabetic;
+}
+
+@utility trim-none {
+  text-box: none;
+}
+
+/* Search pill reveal (clip from the icon outwards) */
+@utility clip-open {
+  clip-path: inset(0 0 0 0 round 11px);
+}
+@utility clip-closed {
+  clip-path: inset(0 88% 0 0 round 11px);
+}
+
+/* Animated underline used on titles & text links */
+@utility link-sweep {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  background-size: 0% 1px;
+  transition: background-size 0.45s var(--ease-editorial);
+  &:hover,
+  :where(.group):hover & {
+    background-size: 100% 1px;
+  }
+}
+
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* Scroll reveal (see components/Reveal.tsx) */
+@utility reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 0.8s var(--ease-editorial),
+    transform 0.8s var(--ease-editorial);
+  &[data-shown="true"] {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}
